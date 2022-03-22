@@ -59,3 +59,15 @@ assuming 0.074 <= fade_time <= 18.879 (in seconds)
 ### Command 10: Buffer fade offset per TMB tick 
 **format: %10001010'1OOOOOOO (Unsigned volume offset)**
 Buffers the fade offset, it'll be set when the next fade in/out command is sent.
+
+## Song Fade In/Out Example
+To have a fade-in that lasts ~0.5 seconds, you could do two things:
+* +1 fade offset at 512Hz (BAD APPROACH. WILL CAUSE LAG)
+* +8 fade offset at 64Hz (👍)
+
+Anything inbetween works, remember to avoid high TMB frequencies.<br/>
+For the last approach, the following commands will have to be issued:
+```c
+Z80_UCOM_BUFFER_FADE_OFS(8); // %10001010'10001000
+Z80_UCOM_FADE_IN(202);       // %10000110'11100101
+```
