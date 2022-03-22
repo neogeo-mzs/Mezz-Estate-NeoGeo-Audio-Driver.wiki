@@ -1,5 +1,3 @@
-# MLM Command Reference
-
 ### Command 0: End of event list
 **format: `$00`**
 
