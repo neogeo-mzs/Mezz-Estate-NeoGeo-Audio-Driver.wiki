@@ -1,9 +1,19 @@
 # MLM FORMAT DOCUMENTATION
 
 The MLM format is a format made to store score data for multiple (max 256) songs and sound effects.
-
 Specifics such as channel count, instrument and SFX format depend on the driver that plays back the file.
 This wiki assumes the MZS NeoGeo Audio Driver is used, with a YM2610.
+
+* [**MLM Header**](#mlm-header)
+* [**Songs**](#songs)
+* [**Event Lists and Events**](#event-list-and-events)
+  * [Timing](#timing)
+  * [Notes](#notes)
+  * [Commands](#commands)
+* [**Instruments and Other Data**](#instruments-and-other-data)
+  * [ADPCM-A Instrument Structure](#adpcm-a-instrument-structure)
+  * [FM Instrument Structure](#fm-instrument-structure)
+  * [SSG Instrument Structure and macro data](#ssg-instrument-structure-and-macro-data)
 
 ## MLM Header
 An MLM data section always starts with the following header
