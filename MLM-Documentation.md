@@ -70,7 +70,8 @@ To play a C#3 and then wait 39 ticks, you'd encode the note in the following way
 * SSG: `{$A7, $0D}`
 
 ### Commands
-A command can be of variable lengths. Often times a command has arguments, or the argument might be embedded in the first identifying byte to save space.
+A command can be of variable lengths. Often times a command has arguments, or the argument might be embedded in the first identifying byte to save space.<br>
+[**MLM Command Reference**](https://github.com/GbaCretin/Mezz-Estate-NeoGeo-Audio-Driver/wiki/MLM-Command-Reference)
 
 ## Instruments and other data
 An instrument is a 32 byte long sector of data that contains parameters that influence the sound of the channel.
