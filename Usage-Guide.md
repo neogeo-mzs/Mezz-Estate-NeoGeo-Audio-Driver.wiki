@@ -60,6 +60,11 @@ assuming 0.074 <= fade_time <= 18.879 (in seconds)
 **format: %10001010'1OOOOOOO (Unsigned volume offset)**
 Buffers the fade offset, it'll be set when the next fade in/out command is sent.
 
+### Command 11: Retrigger SFXPS sample
+**format: %10001011'1SSSSSSS (Sample)**
+Similar to the Play SFXPS sample command, except this prioritizes using channels
+that are already playing or have just played the specified sample
+
 ## Song Fade In/Out Example
 To have a fade-in that lasts ~0.5 seconds, you could do two things:
 * +1 fade offset at 512Hz (BAD APPROACH. WILL CAUSE LAG)
