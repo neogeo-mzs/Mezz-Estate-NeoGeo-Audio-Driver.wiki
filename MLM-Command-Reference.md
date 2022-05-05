@@ -79,6 +79,10 @@ one tick will be waited.
 ### Command 36~39: FM TL Set
 **format: `%001001OO (Operator) %0TTTTTTT (Tl)`**
 
+### Command 40~41: Increment pitch offset
+**format: `%0100000T (Timing) %OOOOOOOO (signed pitch Offset)
+*The pitch offset is reset everytime a note is played*
+
 ### Command 48~63: Set Volume (byte)
 
 FM, ADPCM:
