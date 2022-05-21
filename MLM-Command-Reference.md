@@ -82,12 +82,12 @@ one tick will be waited.
 ### Command 40~41: Increment fine tune  (8bit)
 **format: `%0100000T (Timing) %OOOOOOOO (signed fine tune Offset)`**
 
-*The pitch offset is reset everytime a note is played*
+*The fine tune is reset everytime a note is played*
 
 ### Command 42~43: Increment fine tune  (16bit)
 **format: `%0100001T (Timing) %OOOOOOOO (signed fine tune Offset LSB) %OOOOOOOO (signed fine tune Offset MSB)`**
 
-*The pitch offset is reset everytime a note is played*
+*The fine tune is reset everytime a note is played*
 
 ### Command 48~63: Set Volume (byte)
 
