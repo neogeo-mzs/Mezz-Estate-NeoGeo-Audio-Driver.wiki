@@ -79,13 +79,13 @@ one tick will be waited.
 ### Command 36~39: FM TL Set
 **format: `%001001OO (Operator) %0TTTTTTT (Tl)`**
 
-### Command 40~41: Increment pitch offset (8bit)
-**format: `%0100000T (Timing) %OOOOOOOO (signed pitch Offset)`**
+### Command 40~41: Increment fine tune  (8bit)
+**format: `%0100000T (Timing) %OOOOOOOO (signed fine tune Offset)`**
 
 *The pitch offset is reset everytime a note is played*
 
-### Command 42~43: Increment pitch offset (16bit)
-**format: `%0100001T (Timing) %OOOOOOOO (signed pitch Offset LSB) %OOOOOOOO (signed pitch Offset MSB)`**
+### Command 42~43: Increment fine tune  (16bit)
+**format: `%0100001T (Timing) %OOOOOOOO (signed fine tune Offset LSB) %OOOOOOOO (signed fine tune Offset MSB)`**
 
 *The pitch offset is reset everytime a note is played*
 
