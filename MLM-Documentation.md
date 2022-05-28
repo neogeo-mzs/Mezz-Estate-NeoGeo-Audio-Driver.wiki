@@ -56,18 +56,18 @@ The length of each tick is equal to `72 * (1024 - N) / 8000000 * B` seconds, whe
 Often times events have no specified timer; it is implied they set the timing to 0 and thus execute the event next to them immediately after.
 
 ### Notes
-Each note is a single byte long and expresses the note's pitch. The way the data is structured is channel dependent.
+Each note is 2 bytes long and it contains pitch and timing information. The way the data is structured is channel dependent.
 
-|channel | format                 | info                                                                        |
-|--------|------------------------|-----------------------------------------------------------------------------|
-|ADPCM-A | 1SSSSSSS (Sample)      | The sample is an index to the currently selected ADPCM-A sample list        |
-|FM      | 1OOONNNN (Octave; Note)| The note specifies the pitch from C (0) to B (11), together with the octave |
-|SSG     | 1NNNNNNN (Note)        | The note is equal to `(octave-2) * 12 + note` (note is C to B, 0 to 11)     |
+|channel | format                                  | info                                                                        |
+|--------|-----------------------------------------|-----------------------------------------------------------------------------|
+|ADPCM-A | 1TTTTTTT'SSSSSSSS (Timing; Sample)      | The sample is an index to the currently selected ADPCM-A sample list        |
+|FM      | 1TTTTTTT'-OOONNNN (Timing; Octave; Note)| The note specifies the pitch from C (0) to B (11), together with the octave |
+|SSG     | 1TTTTTTT'NNNNNNNN (Timing; Note)        | The note is equal to `(octave-2) * 12 + note` (note is C to B, 0 to 11)     |
 
 To play a C#3 and then wait 39 ticks, you'd encode the note in the following way:
-* PA: `$81` (ADPCM-A has no pitch, what you'd usually do is have multiple samples for each pitch. In this case the C# is sample 1c)
-* FM: `$B1`
-* SSG: `$0D`
+* PA: `{$A7, $01}` (ADPCM-A has no pitch, what you'd usually do is have multiple samples for each pitch. this implies sample $00 is a C#3)
+* FM: `{$A7, $31}`
+* SSG: `{$A7, $0D}`
 
 ### Commands
 A command can be of variable lengths. Often times a command has arguments, or the argument might be embedded in the first identifying byte to save space.<br>
