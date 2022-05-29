@@ -82,6 +82,8 @@ one tick will be waited.
 ### Command 40: Set pitch macro
 **format: `%00101000 %IIIIIIII (pointer to Init. data LSB) %IIIIIIII (pointer to Init. data MSB)`**
 
+The values used in the macro are 8bit signed pitch offsets
+
 ### Command 48~63: Set Volume (byte)
 
 FM, ADPCM:
