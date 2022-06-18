@@ -69,10 +69,12 @@ one tick will be waited.
 
 ### Command 33: Pitch Upward slide
 **format: `$21 $OO (unsigned pitch Offset per tick)`**
+
 *disables channel's pitch macro*
 
 ### Command 34: Pitch Downward slide
 **format: `$22 $OO (unsigned pitch Offset per tick)`**
+
 *disables channel's pitch macro*
 
 ### Command 35: Reset pitch slide
