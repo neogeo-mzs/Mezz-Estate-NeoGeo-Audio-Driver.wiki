@@ -45,8 +45,14 @@ Offset = destination addr. - (current event addr. + 1 + current event argc)
 ### Command 11: Big position jump
 **format: `$0B %AAAAAAAA (Address LSB) %AAAAAAAA (Address MSB)`**
 
-### Command 12: Portamento slide (Still not implemented)
-**format: `$0C %SSSSSSSS (Signed pitch offset per tick) %TTTTTTTT (Timing)`**
+### Command 12: Clamped portamento slide 
+**format: `$0C %OOOOOOOO (Unsigned pitch offset per tick) %LLLLLLLL (Limit lsb) %LLLLLLLL (Limit msb)`**
+
+The sign of the pitch offset is determined by whether the limit is less than the current pitch (negative offset) or higher (positive offset)
+
+This command can be used, for example, for portamento to note effects.
+
+*not fully implemented yet* 
 
 ### Command 13: YM2610 Port A write
 **format: `$0D %AAAAAAAA (Address) %DDDDDDDD (Data)`**
