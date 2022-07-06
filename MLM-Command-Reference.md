@@ -46,11 +46,13 @@ Offset = destination addr. - (current event addr. + 1 + current event argc)
 **format: `$0B %AAAAAAAA (Address LSB) %AAAAAAAA (Address MSB)`**
 
 ### Command 12: Clamped portamento slide 
-**format: `$0C %OOOOOOOO (Unsigned pitch offset per tick) %LLLLLLLL (Limit lsb) %LLLLLLLL (Limit msb)`**
+**format: `$0C %OOOOOOOO (Unsigned pitch offset per tick) %-NNNNNNN (Note)`**
 
 The sign of the pitch offset is determined by whether the limit is less than the current pitch (negative offset) or higher (positive offset)
 
 This command can be used, for example, for portamento to note effects.
+
+*UNIMPLEMENTED*
 
 *not fully implemented yet* 
 
