@@ -92,6 +92,11 @@ one tick will be waited.
 
 The values used in the macro are 8bit signed pitch offsets
 
+### Command 41: Set note 
+**format `$29 %-NNNNNNN (Note)`**
+
+Like a note event, but does not trigger the note again.
+
 ### Command 48~63: Set Volume (byte)
 
 FM, ADPCM:
