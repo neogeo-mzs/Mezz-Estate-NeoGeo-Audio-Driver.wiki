@@ -97,6 +97,8 @@ The values used in the macro are 8bit signed pitch offsets
 
 Like a note event, but does not trigger the note again.
 
+*UNTESTED*
+
 ### Command 48~63: Set Volume (byte)
 
 FM, ADPCM:
