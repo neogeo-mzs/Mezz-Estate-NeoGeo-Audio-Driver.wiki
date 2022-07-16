@@ -48,31 +48,12 @@ void Z80_send_user_command(u8 command, u8 parameter)
 **format: %10000101'1SSSSSSS (Sample)**
 By default, the priority is $00, the panning is set to center and the volume is $1F
 
-### Command 6~7: Fade in
-**format: %1000011L'1MMMMMMM (tmb load counter Msb; tmb load counter Lsb)**
-TMB load counter = -31250/9 * (fade_time / 256) + 256
-assuming 0.074 <= fade_time <= 18.879 (in seconds)
+### Command 6~7: Set MLM master volume
+**format: %1000011L'1MMMMMMM (volume LSB, volume MSB)** 
 
-### Command 8~9: Fade out
-**format: %1000011L'1MMMMMMM (tmb load counter Msb; tmb load counter Lsb)**
-
-### Command 10: Buffer fade offset per TMB tick 
-**format: %10001010'1OOOOOOO (Unsigned volume offset)**
-Buffers the fade offset, it'll be set when the next fade in/out command is sent.
+*UNIMPLEMENTED*
 
 ### Command 11: Retrigger SFXPS sample
 **format: %10001011'1SSSSSSS (Sample)**
 Similar to the Play SFXPS sample command, except this prioritizes using channels
 that are already playing or have just played the specified sample
-
-## Song Fade In/Out Example
-To have a fade-in that lasts ~0.5 seconds, you could do two things:
-* +1 fade offset at 512Hz (BAD APPROACH. WILL CAUSE LAG)
-* +8 fade offset at 64Hz (👍)
-
-Anything inbetween works, remember to avoid high TMB frequencies.<br/>
-For the last approach, the following commands will have to be issued:
-```c
-Z80_UCOM_BUFFER_FADE_OFS(8); // %10001010'10001000
-Z80_UCOM_FADE_IN(202);       // %10000110'11100101
-```
