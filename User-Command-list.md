@@ -27,7 +27,8 @@ By default, the priority is $00, the panning is set to center and the volume is 
 
 The offset is a signed 8bit number.<br/>
 The offset is added to the current master volume every tick (TODO: TMA or TMB?).<br/>
-If a fade out is executed (negative offset), the song will be stopped when the master volume becomes 0.
+If a fade out is executed (negative offset), the song will be stopped when the master volume becomes 0.<br/>
+An offset equal to 0 stops the fade in/out.
 
 ## Command 11: Retrigger SFXPS sample
 **format: `%10001011'1SSSSSSS (Sample)`**
