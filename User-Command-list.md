@@ -22,6 +22,13 @@ By default, the priority is $00, the panning is set to center and the volume is 
 ## Command 6~7: Set MLM master volume
 **format: %1000011L'1MMMMMMM (volume LSB, volume MSB)** 
 
+## Command 8~9: Begin Fade in/out
+**format: %1000100S'1OOOOOOO (Sign, Offset)
+
+If the sign bit is set, a fade out will begin, if it's set a fade in will instead.<br/>
+The offset is added/subtracted to the current master volume.<br/>
+If a fade out is executed, the song will be stopped when the master volume becomes 0.
+
 ## Command 11: Retrigger SFXPS sample
 **format: %10001011'1SSSSSSS (Sample)**
 Similar to the Play SFXPS sample command, except this prioritizes using channels
