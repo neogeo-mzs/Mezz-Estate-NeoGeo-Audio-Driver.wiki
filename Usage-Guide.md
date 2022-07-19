@@ -6,7 +6,7 @@ The driver's 68k to z80 communication protocol expects most commands to be compo
 
 ## User Command Structure
 
-An user command (shortened to UCOM) is composed by two bytes whose most significant bit is always set, thus they allow to carry up to 14 bits of information. The first byte is the command identifier, the second is the command's parameter.<br/>
+An user command is composed by two bytes whose most significant bit is always set, thus they allow to carry up to 14 bits of information. The first byte is the command identifier, the second is the command's parameter.<br/>
 The code to execute a single user command is the following:
 ```c
 void Z80_send_user_command(u8 command, u8 parameter)
