@@ -51,8 +51,6 @@ By default, the priority is $00, the panning is set to center and the volume is 
 ### Command 6~7: Set MLM master volume
 **format: %1000011L'1MMMMMMM (volume LSB, volume MSB)** 
 
-*UNIMPLEMENTED*
-
 ### Command 11: Retrigger SFXPS sample
 **format: %10001011'1SSSSSSS (Sample)**
 Similar to the Play SFXPS sample command, except this prioritizes using channels
