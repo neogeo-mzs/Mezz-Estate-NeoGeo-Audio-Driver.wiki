@@ -15,5 +15,3 @@ To use it, the mzs.h header needs to be included in **one** file after a macro d
 
 // ...
 ```
-
-Check the user command section for more information on how to communicate with the driver.
