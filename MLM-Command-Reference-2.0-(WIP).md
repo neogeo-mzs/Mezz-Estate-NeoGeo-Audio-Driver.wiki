@@ -12,9 +12,7 @@ this command ends the playback for the current channel
 **format: `$02 %IIIIIIII (Instrument)`**
 
 ### Command 3: Wait ticks (byte)
-**format: `$03 %TTTTTTTT (Timing-1)`**
-
-This command's range is 1\~256
+**format: `$03 %TTTTTTTT (Timing)`**
 
 ### Command 5: Set channel volume
 **format: `$05 %VVVVVVVV (Volume)`**
