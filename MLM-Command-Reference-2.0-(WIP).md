@@ -22,7 +22,7 @@ this command ends the playback for the current channel
 
 *ADPCM-A and FM only*
 
-### Command 7: Set master volume
+### Command 7: Set ADPCM-A master volume
 **format: `$07 %VVVVVVTT (Volume; Timing)`**
 
 *ADPCM-A only*
