@@ -8,7 +8,7 @@ this command ends the playback for the current channel
 ### Command 1: Note off
 **format: `$01 %TTTTTTTT (Timing)`**
 
-### Command 2: Change instrument
+### Command 2: Set instrument
 **format: `$02 %IIIIIIII (Instrument)`**
 
 ### Command 3: Wait ticks (byte)
