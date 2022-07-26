@@ -37,12 +37,7 @@ Does NOT allow nesting. Do not use this command in a sub event list.
 Additionally, each sub event list will start with a standard volume 
 ($FF) and instrument ($00)
 
-### Command 10: Small position jump
-**format: `$0A %OOOOOOOO (Offset)`**
-
-Offset = destination addr. - (current event addr. + 1 + current event argc)
-
-### Command 11: Big position jump
+### Command 11: Position jump
 **format: `$0B %AAAAAAAA (Address LSB) %AAAAAAAA (Address MSB)`**
 
 ### Command 16\~31: Wait ticks (nibble)
