@@ -123,10 +123,7 @@ $0001  | EG Enable                          | 1
 $0002  | Volume envelope period fine tune   | 1
 $0003  | Volume envelope period coarse tune | 1
 $0004  | Volume envelope shape              | 1
-$0005  | Pointer to mix macro init data     | 2
-$0007  | Pointer to volume macro init data  | 2
-$0009  | Pointer to arpeggio macro init data| 2
-$000A  | Padding                            | 21
+$0005  | Padding                            | 27
 
 ### Macro initialization data
 
