@@ -119,10 +119,7 @@ Mixing: 0 = None, 1 = Tone, 2 = Noise, 3 = Tone & Noise
 offset | description                        | bytes
 -------|------------------------------------|------
 $0000  | Mixing                             | 1
-$0001  | EG Enable                          | 1
-$0002  | Volume envelope period fine tune   | 1
-$0003  | Volume envelope period coarse tune | 1
-$0004  | Volume envelope shape              | 1
+$0001  | Unused                             | 4
 $0005  | Pointer to mix macro init data     | 2
 $0007  | Pointer to volume macro init data  | 2
 $0009  | Pointer to arpeggio macro init data| 2
