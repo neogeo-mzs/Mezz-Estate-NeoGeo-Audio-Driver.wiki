@@ -114,7 +114,6 @@ $0008  | Envelope generator                       | 1
 ### SSG Instrument structure
 
 if a macro pointer is $0000, the macro will be disabled.
-Mixing: 0 = None, 1 = Tone, 2 = Noise, 3 = Tone & Noise
 
 offset | description                        | bytes
 -------|------------------------------------|------
