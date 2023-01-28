@@ -13,7 +13,9 @@ This wiki assumes the MZS NeoGeo Audio Driver is used, with a YM2610.
 * [**Instruments and Other Data**](#instruments-and-other-data)
   * [ADPCM-A Instrument Structure](#adpcm-a-instrument-structure)
   * [FM Instrument Structure](#fm-instrument-structure)
-  * [SSG Instrument Structure and macro data](#ssg-instrument-structure-and-macro-data)
+  * [SSG Instrument Structure](#ssg-instrument-structure)
+  * [MLM Macro initialization data](#mlm-macro-initialization-data)
+  * [Control Macro initialization data](#control-macro-initialization-data)
 
 ## MLM Header
 An MLM data section always starts with the following header
