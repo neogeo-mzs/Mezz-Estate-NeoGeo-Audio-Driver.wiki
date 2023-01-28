@@ -125,7 +125,13 @@ $0003  | Volume envelope period coarse tune | 1
 $0004  | Volume envelope shape              | 1
 $0005  | Padding                            | 27
 
-### Macro initialization data
+### MLM Macro initialization data
+offset | description                        | bytes
+-------|------------------------------------|------
+$0000  | Command                            | 1
+$0001  | Control Macro init. data           | 1..258
+
+### Control Macro initialization data
 
 offset | description                        | bytes
 -------|------------------------------------|------
