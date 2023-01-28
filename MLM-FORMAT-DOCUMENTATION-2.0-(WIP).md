@@ -133,6 +133,8 @@ offset | description                        | bytes
 $0000  | Command                            | 1
 $0001  | Control Macro init. data           | 1..258
 
+The control macro is assumed to be a byte macro.
+
 ### Control Macro initialization data
 
 offset | description                        | bytes
