@@ -52,3 +52,7 @@ one tick will be waited.
 
 ### Command 36~39: FM TL Set
 **format: `%001001OO (Operator) %0TTTTTTT (Tl)`**
+
+### Command 64: MLM Macro Start
+**format: `$40 $SS (macro Slot) $MM (Macro initialization data LSB) $MM (Macro initialization data MSB)`**
+The macro slot can range from 0 to 16.
