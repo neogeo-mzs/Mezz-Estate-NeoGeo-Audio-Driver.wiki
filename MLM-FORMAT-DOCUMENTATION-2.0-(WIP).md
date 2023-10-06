@@ -131,8 +131,11 @@ $0005  | Padding                            | 27
 offset | description                        | bytes
 -------|------------------------------------|------
 $0000  | Command                            | 1
-$0001  | Control Macro init. data           | 1..258
+$0001  | Delay                              | 1
+$0002  | Control Macro init. data           | 1..258
 
+The delay value defines how many additional ticks should be waited
+inbetween each time the macro is updated.
 The control macro is assumed to be a byte macro.
 
 ### Control Macro initialization data
