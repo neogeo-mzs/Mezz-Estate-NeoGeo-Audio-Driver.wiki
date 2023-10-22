@@ -5,40 +5,8 @@
 
 this command ends the playback for the current channel
 
-### Command 1: Note off
-**format: `$01 %TTTTTTTT (Timing)`**
-
-### Command 2: Set instrument
-**format: `$02 %IIIIIIII (Instrument)`**
-
-### Command 3: Wait ticks (byte)
-**format: `$03 %TTTTTTTT (Timing)`**
-
-### Command 5: Set channel volume
-**format: `$05 %VVVVVVVV (Volume)`**
-
-### Command 6: Set panning
-**format: `$06 %LRTTTTTT (Left on; Right on; Timing)`**
-
-*ADPCM-A and FM only*
-
-### Command 7: Set ADPCM-A master volume
-**format: `$07 %VVVVVVTT (Volume; Timing)`**
-
-*ADPCM-A only*
-
-### Command 8: Set base time
-**format: `$08 %BBBBBBBB (Base Time)`**
-
-### Command 9: Jump to sub-event list
-**format `$09 %AAAAAAAA (Address LSB) %AAAAAAAA (Address MSB)`**
-
-Does NOT allow nesting. Do not use this command in a sub event list.
-Additionally, each sub event list will start with a standard volume 
-($FF) and instrument ($00)
-
-### Command 11: Position jump
-**format: `$0B %AAAAAAAA (Address LSB) %AAAAAAAA (Address MSB)`**
+### Command 1: Return from sub event list
+**format: `$01`**
 
 ### Command 16\~31: Wait ticks (nibble)
 **format: `$1T (Timing-1)`**
@@ -47,12 +15,44 @@ This command will wait 1\~16 ticks, since the timing used
 is incremented by one. this means that if a 0 is specified, 
 one tick will be waited.
 
-### Command 32: Return from sub event list
-**format: `$20`**
+### Command 32: Jump to sub-event list
+**format `$20 %AAAAAAAA (Address LSB) %AAAAAAAA (Address MSB)`**
 
-### Command 36~39: FM TL Set
-**format: `%001001OO (Operator) %0TTTTTTT (Tl)`**
+Does NOT allow nesting. Do not use this command in a sub event list.
+Additionally, each sub event list will start with a standard volume 
+($FF) and instrument ($00)
 
-### Command 64: MLM Macro Start
-**format: `$40 $SS (macro Slot) $MM (Macro initialization data LSB) $MM (Macro initialization data MSB)`**
+### Command 33: Position jump
+**format: `$21 %AAAAAAAA (Address LSB) %AAAAAAAA (Address MSB)`**
+
+### Command 48: MLM Macro Start
+**format: `$30 $SS (macro Slot) $MM (Macro initialization data LSB) $MM (Macro initialization data MSB)`**
 The macro slot can range from 0 to 16.
+
+### Command 64: Note off
+**format: `$40 %TTTTTTTT (Timing)`**
+
+### Command 65: Set instrument
+**format: `$41 %IIIIIIII (Instrument)`**
+
+### Command 66: Wait ticks (byte)
+**format: `$42 %TTTTTTTT (Timing)`**
+
+### Command 67: Set channel volume
+**format: `$43 %VVVVVVVV (Volume)`**
+
+### Command 68: Set panning
+**format: `$44 %LRTTTTTT (Left on; Right on; Timing)`**
+
+*ADPCM-A and FM only*
+
+### Command 69: Set ADPCM-A master volume
+**format: `$45 %VVVVVVTT (Volume; Timing)`**
+
+*ADPCM-A only*
+
+### Command 70: Set base time
+**format: `$46 %BBBBBBBB (Base Time)`**
+
+### Command 72~75: FM TL Set
+**format: `%010010OO (Operator) %0TTTTTTT (Tl)`**
